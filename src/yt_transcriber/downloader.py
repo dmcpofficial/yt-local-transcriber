@@ -38,6 +38,7 @@ def find_js_runtime() -> tuple[str, str] | None:
         ("deno", str(Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft" / "WinGet" / "Links" / "deno.exe")),
         ("node", shutil.which("node")),
         ("node", r"C:\Program Files\nodejs\node.exe"),
+        ("node", r"c:\Users\dmcpc\Desktop\Clipping Project\clip_factory\.venv\Lib\site-packages\playwright\driver\node.exe"),
     ]
     for name, path_str in candidates:
         if path_str and Path(path_str).is_file():
