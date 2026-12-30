@@ -136,11 +136,15 @@ uv run pytest
 |---|---|---|
 | **Creator & Lead Developer** | **Pasindu Dissanayaka** | [![GitHub](https://img.shields.io/badge/GitHub-@dmcpofficial-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/dmcpofficial) |
 
-### Powered By Local Open-Source AI
-- **Multilingual & Sinhala Speech-to-Text**: [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (CUDA / CPU `int8`)
-- **Optional Fine-Tuned Sinhala Model**: [SinhaSpeech/whisper-small-sinhala-run12-best](https://huggingface.co/SinhaSpeech/whisper-small-sinhala-run12-best)
-- **Audio Extraction & MP3 Mastering**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) + [FFmpeg](https://ffmpeg.org/)
-- **Local Web Studio**: [FastAPI](https://fastapi.tiangolo.com/) + Uvicorn
+### Tech Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend & API** | ![Python](https://img.shields.io/badge/Python_3.11+-3776AB?style=flat-square&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Uvicorn](https://img.shields.io/badge/Uvicorn-499848?style=flat-square) ![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=flat-square&logo=pydantic&logoColor=white) |
+| **Frontend & UI** | ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![SVG](https://img.shields.io/badge/Custom_SVG-FFB13B?style=flat-square&logo=svg&logoColor=black) ![Sinhala](https://img.shields.io/badge/Noto_Sans_Sinhala-F59E0B?style=flat-square) |
+| **Local AI & GPU** | ![faster-whisper](https://img.shields.io/badge/faster--whisper-18181B?style=flat-square) ![CTranslate2](https://img.shields.io/badge/CTranslate2-6366F1?style=flat-square) ![NVIDIA CUDA](https://img.shields.io/badge/NVIDIA_CUDA_12-76B900?style=flat-square&logo=nvidia&logoColor=white) ![Hugging Face](https://img.shields.io/badge/Hugging_Face_Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=black) ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white) |
+| **Media & Runtime** | ![yt-dlp](https://img.shields.io/badge/yt--dlp-FF0000?style=flat-square&logo=youtube&logoColor=white) ![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=flat-square&logo=ffmpeg&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Deno](https://img.shields.io/badge/Deno-000000?style=flat-square&logo=deno&logoColor=white) |
+| **Packaging & Tests** | ![uv](https://img.shields.io/badge/uv-DE5FE9?style=flat-square) ![Pytest](https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white) ![Windows Batch](https://img.shields.io/badge/Windows_Batch-0078D6?style=flat-square&logo=windows&logoColor=white) |
 
 ---
 
