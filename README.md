@@ -2,6 +2,14 @@
   <img src="src/yt_transcriber/logo.svg" alt="LankaScribe Logo" width="84" height="84" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/dmcpofficial"><img src="https://img.shields.io/badge/Created_by-Pasindu_Dissanayaka_(@dmcpofficial)-18181B?style=flat-square&logo=github&logoColor=white" alt="Author" /></a>
+  <img src="https://img.shields.io/badge/Language-Sinhala_(සිංහල)_%2B_Multilingual-F59E0B?style=flat-square" alt="Sinhala AI" />
+  <img src="https://img.shields.io/badge/AI-100%25_Local_(VGA_CUDA_%2F_CPU)-6366F1?style=flat-square" alt="Local AI" />
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-Local_Web_UI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
+</p>
+
 # 🇱🇰 LankaScribe — Local Sinhala (සිංහල) & Multilingual YouTube MP3 Transcriber
 
 A **100% local, offline AI** YouTube MP3 downloader and transcriber built with a strong focus on **Sinhala (`සිංහල`)** audio, while also supporting English, Tamil, Hindi, and multilingual auto-detection.
@@ -115,3 +123,27 @@ uv run pytest
 - **`large-v3-turbo` (`int8`)**: ~1.5–2 GB VRAM — fast and accurate for Sinhala + English on a 6 GB GPU (like GTX 1060).
 - **`large-v3` (`int8`)**: ~3–4 GB VRAM — highest Whisper accuracy for pure Sinhala audio.
 - If `yt-dlp` ever flags YouTube JS signature extraction, install **Deno** or **Node.js** on `PATH`.
+
+---
+
+## 👨‍💻 About Me & Credits
+
+> **Pasindu Dissanayaka** ([`@dmcpofficial`](https://github.com/dmcpofficial)) — Creator & Lead Developer of **LankaScribe**.
+>
+> I build fast, local-first AI media pipelines, GPU-accelerated content tools, and practical automation systems focused on keeping full speed, privacy, and control on your own hardware — with first-class support for **Sinhala (`සිංහල`)** creators and students.
+
+| Role | Creator | Profile |
+|---|---|---|
+| **Creator & Lead Developer** | **Pasindu Dissanayaka** | [![GitHub](https://img.shields.io/badge/GitHub-@dmcpofficial-18181B?style=flat-square&logo=github&logoColor=white)](https://github.com/dmcpofficial) |
+
+### Powered By Local Open-Source AI
+- **Multilingual & Sinhala Speech-to-Text**: [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (CUDA / CPU `int8`)
+- **Optional Fine-Tuned Sinhala Model**: [SinhaSpeech/whisper-small-sinhala-run12-best](https://huggingface.co/SinhaSpeech/whisper-small-sinhala-run12-best)
+- **Audio Extraction & MP3 Mastering**: [yt-dlp](https://github.com/yt-dlp/yt-dlp) + [FFmpeg](https://ffmpeg.org/)
+- **Local Web Studio**: [FastAPI](https://fastapi.tiangolo.com/) + Uvicorn
+
+---
+
+<div align="center">
+Designed &amp; built with care by <a href="https://github.com/dmcpofficial"><strong>Pasindu Dissanayaka (@dmcpofficial)</strong></a> &bull; 100% Local Sinhala &amp; Multilingual AI Transcription.
+</div>

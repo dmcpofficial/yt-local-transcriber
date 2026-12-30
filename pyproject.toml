@@ -5,7 +5,8 @@ build-backend = "hatchling.build"
 [project]
 name = "yt-local-transcriber"
 version = "0.1.0"
-description = "Local YouTube MP3 downloader and multilingual/Sinhala AI transcriber."
+description = "LankaScribe — Local Sinhala & multilingual YouTube MP3 downloader and offline AI transcriber."
+authors = [{ name = "Pasindu Dissanayaka", email = "d.m.c.p.chamodpasindu@gmail.com" }]
 requires-python = ">=3.11"
 dependencies = [
     "yt-dlp[default]",
