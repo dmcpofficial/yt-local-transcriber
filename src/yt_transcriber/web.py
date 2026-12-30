@@ -31,6 +31,7 @@ from yt_transcriber.formatters import output_path_for, parse_formats, save_trans
 
 URL_RE = re.compile(r"https?://[^\s,;'\"<>()]+", re.IGNORECASE)
 UI_HTML_PATH = Path(__file__).resolve().parent / "web_ui.html"
+LOGO_SVG_PATH = Path(__file__).resolve().parent / "logo.svg"
 
 
 @dataclass
@@ -267,11 +268,15 @@ def create_app() -> FastAPI:
         finally:
             await manager.stop()
 
-    app = FastAPI(title="yt-local-transcriber — Local Web UI", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="LankaScribe — Local Sinhala & Multilingual AI Transcriber", version="0.1.0", lifespan=lifespan)
 
     @app.get("/", response_class=HTMLResponse)
     async def home() -> HTMLResponse:
         return HTMLResponse(UI_HTML_PATH.read_text(encoding="utf-8"))
+
+    @app.get("/favicon.svg")
+    async def favicon_svg():
+        return FileResponse(path=str(LOGO_SVG_PATH), media_type="image/svg+xml")
 
     @app.get("/api/status")
     async def api_status() -> dict[str, Any]:

@@ -53,8 +53,12 @@ def test_web_app_status_and_ui_offline() -> None:
     with TestClient(create_app()) as client:
         r_home = client.get("/")
         assert r_home.status_code == 200
-        assert "yt-local-transcriber" in r_home.text
+        assert "LankaScribe" in r_home.text
         assert "සිංහල" in r_home.text
+
+        r_logo = client.get("/favicon.svg")
+        assert r_logo.status_code == 200
+        assert "<svg" in r_logo.text
 
         r_status = client.get("/api/status")
         assert r_status.status_code == 200

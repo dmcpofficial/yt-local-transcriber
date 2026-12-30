@@ -1,4 +1,8 @@
-# 🇱🇰 yt-local-transcriber — Local Sinhala (සිංහල) & Multilingual YouTube MP3 Transcriber
+<p align="center">
+  <img src="src/yt_transcriber/logo.svg" alt="LankaScribe Logo" width="84" height="84" />
+</p>
+
+# 🇱🇰 LankaScribe — Local Sinhala (සිංහල) & Multilingual YouTube MP3 Transcriber
 
 A **100% local, offline AI** YouTube MP3 downloader and transcriber built with a strong focus on **Sinhala (`සිංහල`)** audio, while also supporting English, Tamil, Hindi, and multilingual auto-detection.
 
