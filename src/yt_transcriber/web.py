@@ -6,8 +6,10 @@ import os
 import re
 import shutil
 import zipfile
+from collections import deque
 from contextlib import asynccontextmanager
 from dataclasses import asdict, dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -18,13 +20,12 @@ from pydantic import BaseModel
 
 from yt_transcriber.backends.whisper_backend import WhisperBackend, cuda_available
 from yt_transcriber.config import (
-    DEFAULT_FORMATS,
     DEFAULT_SINHALA_MODEL,
     DEFAULT_WHISPER_MODEL,
     DOWNLOAD_DIR,
     TRANSCRIPT_DIR,
 )
-from yt_transcriber.downloader import download_mp3s
+from yt_transcriber.downloader import download_mp3s, find_js_runtime
 from yt_transcriber.formatters import output_path_for, parse_formats, save_transcript
 
 
@@ -52,14 +53,32 @@ class BatchJob:
 class JobManager:
     def __init__(self) -> None:
         self.jobs: list[BatchJob] = []
+        self.logs: deque[dict[str, str]] = deque(maxlen=400)
         self._next_id = 1
         self._queue: asyncio.Queue[int] = asyncio.Queue()
         self._backend_cache: dict[tuple[str, str, bool], Any] = {}
         self._worker_task: asyncio.Task[None] | None = None
 
+    def log(self, level: str, message: str) -> None:
+        self.logs.append(
+            {
+                "ts": datetime.now().strftime("%H:%M:%S"),
+                "level": level.upper(),
+                "message": str(message),
+            }
+        )
+
+    def clear_logs(self) -> None:
+        self.logs.clear()
+
     def start(self) -> None:
         if self._worker_task is None or self._worker_task.done():
             self._worker_task = asyncio.create_task(self._worker_loop())
+            js_rt = find_js_runtime()
+            self.log(
+                "INFO",
+                f"Server ready · CUDA={'ON' if cuda_available() else 'OFF'} · FFmpeg={'OK' if shutil.which('ffmpeg') else 'MISSING'} · JS Runtime={js_rt[0] if js_rt else 'NONE'}",
+            )
 
     async def stop(self) -> None:
         if self._worker_task and not self._worker_task.done():
@@ -73,7 +92,7 @@ class JobManager:
         urls = list(dict.fromkeys(u.rstrip(".,;)") for u in URL_RE.findall(req.links_text or "")))
         if not urls and not req.skip_download:
             raise HTTPException(status_code=400, detail="Paste at least one valid YouTube URL.")
-        formats = parse_formats(req.formats or ",".join(DEFAULT_FORMATS))
+        formats = parse_formats(req.formats or "txt,plain,srt,json")
         lang = (req.language or "").strip().lower() or None
         if lang == "auto":
             lang = None
@@ -90,6 +109,10 @@ class JobManager:
         )
         self._next_id += 1
         self.jobs.insert(0, job)
+        self.log(
+            "INFO",
+            f"Batch #{job.id} queued: {len(urls)} link(s) · lang={lang or 'auto'} · model={DEFAULT_SINHALA_MODEL if job.use_sinhala_model else job.model} · device={job.device}",
+        )
         self._queue.put_nowait(job.id)
         return job
 
@@ -104,6 +127,8 @@ class JobManager:
         if key not in self._backend_cache:
             # Keep only one loaded model in VRAM at a time (safe for 6GB GPU)
             self._backend_cache.clear()
+            model_label = DEFAULT_SINHALA_MODEL if job.use_sinhala_model else job.model
+            self.log("INFO", f"Loading local AI model '{model_label}' (first run downloads model once)...")
             if job.use_sinhala_model:
                 from yt_transcriber.backends.sinhala_backend import SinhalaWhisperBackend
 
@@ -112,6 +137,7 @@ class JobManager:
                 self._backend_cache[key] = WhisperBackend(
                     job.model, device=job.device, compute_type="int8"
                 )
+            self.log("INFO", f"Model '{model_label}' loaded and ready.")
         return self._backend_cache[key]
 
     async def _worker_loop(self) -> None:
@@ -126,23 +152,39 @@ class JobManager:
                 job.status = "failed"
                 job.message = "Failed"
                 job.error = str(exc)
+                self.log("ERROR", f"Batch #{job.id} failed: {exc}")
 
     def _run_job_sync(self, job: BatchJob) -> None:
         DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
         TRANSCRIPT_DIR.mkdir(parents=True, exist_ok=True)
 
+        dl_errors: list[str] = []
         if job.urls:
             job.status = "downloading"
-            job.progress = 10.0
+            job.progress = 8.0
             job.message = f"Downloading MP3 for {len(job.urls)} link(s)..."
-            mp3_files = download_mp3s(job.urls, DOWNLOAD_DIR, force=job.force)
+            mp3_files = download_mp3s(
+                job.urls,
+                DOWNLOAD_DIR,
+                force=job.force,
+                on_log=self.log,
+                errors_out=dl_errors,
+            )
         else:
             mp3_files = sorted(DOWNLOAD_DIR.glob("*.mp3"))
 
         if not mp3_files:
-            job.status = "done"
-            job.progress = 100.0
-            job.message = "No new MP3s queued (already archived — enable Force to re-run)."
+            if dl_errors:
+                job.status = "failed"
+                job.progress = 0.0
+                job.message = f"Download failed for all {len(job.urls)} link(s)."
+                job.error = dl_errors[-1]
+                self.log("ERROR", f"Batch #{job.id}: 0 MP3s downloaded. Last error: {dl_errors[-1]}")
+            else:
+                job.status = "done"
+                job.progress = 100.0
+                job.message = "No new MP3s queued (already in archive — enable Force to re-run)."
+                self.log("WARN", f"Batch #{job.id}: all links were already in download archive.")
             return
 
         job.status = "transcribing"
@@ -154,17 +196,26 @@ class JobManager:
         for idx, mp3 in enumerate(mp3_files, start=1):
             job.message = f"Transcribing {idx}/{total}: {mp3.name}"
             job.progress = round(30.0 + ((idx - 1) / total) * 68.0, 1)
+            self.log("INFO", f"[{idx}/{total}] Transcribing: {mp3.name}")
 
             already_done = not job.force and all(
                 output_path_for(TRANSCRIPT_DIR, mp3.stem, fmt).exists() for fmt in job.formats
             )
             if not already_done:
-                result = backend.transcribe(mp3, language=job.language)
+                if isinstance(backend, WhisperBackend):
+                    result = backend.transcribe(mp3, language=job.language, on_log=self.log)
+                else:
+                    result = backend.transcribe(mp3, language=job.language)
                 # Save immediately after each file so interrupted batches keep progress
                 save_transcript(result, TRANSCRIPT_DIR, job.formats)
+                self.log(
+                    "INFO",
+                    f"[{idx}/{total}] Saved {', '.join(job.formats)} for: {mp3.stem} ({len(result.segments)} segments)",
+                )
                 preview = result.full_text[:500] + ("..." if len(result.full_text) > 500 else "")
                 det_lang = result.language
             else:
+                self.log("INFO", f"[{idx}/{total}] Skipped (transcript already exists): {mp3.stem}")
                 txt_p = output_path_for(TRANSCRIPT_DIR, mp3.stem, "plain")
                 if not txt_p.exists():
                     txt_p = output_path_for(TRANSCRIPT_DIR, mp3.stem, "txt")
@@ -188,6 +239,9 @@ class JobManager:
         job.status = "done"
         job.progress = 100.0
         job.message = f"Completed {total} file(s)."
+        if dl_errors:
+            job.error = f"{len(dl_errors)} download warning/error(s) occurred (see Activity Log)."
+        self.log("INFO", f"Batch #{job.id} finished: {total} file(s) ready.")
 
 
 class EnqueueRequest(BaseModel):
@@ -221,10 +275,12 @@ def create_app() -> FastAPI:
 
     @app.get("/api/status")
     async def api_status() -> dict[str, Any]:
+        js_rt = find_js_runtime()
         return {
             "ok": True,
             "cuda": cuda_available(),
             "ffmpeg": shutil.which("ffmpeg") is not None,
+            "js_runtime": js_rt[0] if js_rt else None,
             "default_model": DEFAULT_WHISPER_MODEL,
             "sinhala_model": DEFAULT_SINHALA_MODEL,
         }
@@ -232,6 +288,15 @@ def create_app() -> FastAPI:
     @app.get("/api/jobs")
     async def api_jobs() -> dict[str, Any]:
         return {"jobs": [asdict(j) for j in manager.jobs]}
+
+    @app.get("/api/logs")
+    async def api_logs() -> dict[str, Any]:
+        return {"logs": list(manager.logs)}
+
+    @app.post("/api/logs/clear")
+    async def api_clear_logs() -> dict[str, bool]:
+        manager.clear_logs()
+        return {"ok": True}
 
     @app.post("/api/jobs")
     async def api_enqueue(req: EnqueueRequest) -> dict[str, Any]:

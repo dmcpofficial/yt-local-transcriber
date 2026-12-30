@@ -3,6 +3,7 @@ import logging
 import os
 import site
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 from yt_transcriber.models import Segment, TranscriptResult
@@ -94,7 +95,10 @@ class WhisperBackend:
             self._model = WhisperModel(model_name, device="cpu", compute_type="int8")
 
     def transcribe(
-        self, mp3_path: Path, language: str | None = None
+        self,
+        mp3_path: Path,
+        language: str | None = None,
+        on_log: Callable[[str, str], None] | None = None,
     ) -> TranscriptResult:
         raw_segments, info = self._model.transcribe(
             str(mp3_path),
@@ -102,11 +106,28 @@ class WhisperBackend:
             vad_filter=True,
             beam_size=5,
         )
-        segments = [
-            Segment(start=float(s.start), end=float(s.end), text=s.text.strip())
-            for s in raw_segments
-            if s.text.strip()
-        ]
+        total_dur = float(getattr(info, "duration", 0.0) or 0.0)
+        if on_log:
+            on_log(
+                "INFO",
+                f"Detected language: {info.language} ({info.language_probability:.0%}) · Duration: {int(total_dur // 60)}:{int(total_dur % 60):02d}",
+            )
+
+        segments: list[Segment] = []
+        last_pct = -20
+        for s in raw_segments:
+            text = s.text.strip()
+            if text:
+                segments.append(Segment(start=float(s.start), end=float(s.end), text=text))
+            if total_dur > 0 and on_log:
+                pct = int(min(100, (float(s.end) / total_dur) * 100))
+                if pct >= last_pct + 20 or pct == 100:
+                    last_pct = pct
+                    on_log(
+                        "INFO",
+                        f"[{self.device.upper()}] Transcribed {pct}% ({int(s.end // 60)}:{int(s.end % 60):02d} / {int(total_dur // 60)}:{int(total_dur % 60):02d})",
+                    )
+
         return TranscriptResult(
             audio_path=mp3_path,
             language=info.language,

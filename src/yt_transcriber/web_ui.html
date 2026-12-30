@@ -107,6 +107,24 @@
       <div id="jobsList" class="space-y-3"></div>
     </section>
 
+    <!-- Live Activity Log Console -->
+    <section class="rounded-xl border border-zinc-800 bg-[#111113] p-4 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          <h2 class="text-sm font-semibold text-white">Live Activity Log</h2>
+          <span id="logCount" class="mono text-xs text-zinc-500">0 lines</span>
+        </div>
+        <div class="flex gap-1.5">
+          <button onclick="copyLogs()" id="copyLogBtn" class="btn btn-sm btn-sec">Copy Log</button>
+          <button onclick="clearLogs()" class="btn btn-sm btn-sec">Clear</button>
+        </div>
+      </div>
+      <div id="logBox" class="mono max-h-56 overflow-y-auto rounded-lg border border-zinc-800 bg-[#09090B] p-3 text-xs leading-relaxed space-y-0.5 text-zinc-300">
+        <div class="text-zinc-500">Waiting for activity...</div>
+      </div>
+    </section>
+
     <!-- Saved Library -->
     <section class="space-y-3">
       <div class="flex items-center justify-between">
@@ -165,12 +183,13 @@
       const r = await fetch('/api/status');
       const d = await r.json();
       const b = document.getElementById('hwBadge');
+      const jsLabel = d.js_runtime ? ` · ${d.js_runtime.toUpperCase()} OK` : ' · No JS Runtime';
       if (d.cuda) {
         b.className = 'rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs mono text-emerald-300';
-        b.textContent = 'VGA CUDA Ready · FFmpeg ' + (d.ffmpeg ? 'OK' : 'MISSING');
+        b.textContent = 'VGA CUDA · FFmpeg ' + (d.ffmpeg ? 'OK' : 'MISSING') + jsLabel;
       } else {
         b.className = 'rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs mono text-amber-300';
-        b.textContent = 'CPU Mode · FFmpeg ' + (d.ffmpeg ? 'OK' : 'MISSING');
+        b.textContent = 'CPU Mode · FFmpeg ' + (d.ffmpeg ? 'OK' : 'MISSING') + jsLabel;
       }
     }
 
@@ -202,10 +221,28 @@
       } finally { btn.disabled = false; }
     }
 
+    let lastLogText = '';
+
     async function refreshAll() {
-      const [jr, lr] = await Promise.all([fetch('/api/jobs'), fetch('/api/library')]);
+      const [jr, lr, logr] = await Promise.all([fetch('/api/jobs'), fetch('/api/library'), fetch('/api/logs')]);
       const jd = await jr.json();
       const ld = await lr.json();
+      const logd = await logr.json();
+
+      const logs = logd.logs || [];
+      document.getElementById('logCount').textContent = `${logs.length} line${logs.length === 1 ? '' : 's'}`;
+      const logBox = document.getElementById('logBox');
+      lastLogText = logs.map(l => `[${l.ts}] [${l.level}] ${l.message}`).join('\n');
+      if (!logs.length) {
+        logBox.innerHTML = `<div class="text-zinc-500">Waiting for activity...</div>`;
+      } else {
+        const atBottom = (logBox.scrollHeight - logBox.scrollTop - logBox.clientHeight) < 40;
+        logBox.innerHTML = logs.map(l => {
+          const col = l.level === 'ERROR' ? 'text-red-400' : l.level === 'WARN' ? 'text-amber-300' : 'text-zinc-300';
+          return `<div class="${col}"><span class="text-zinc-500">[${esc(l.ts)}]</span> <span class="font-semibold">[${esc(l.level)}]</span> ${esc(l.message)}</div>`;
+        }).join('');
+        if (atBottom) logBox.scrollTop = logBox.scrollHeight;
+      }
 
       const jobs = jd.jobs || [];
       const jSec = document.getElementById('jobsSection');
@@ -292,9 +329,20 @@
 
     async function openFolder(f) { await fetch(`/api/open-folder/${f}`, { method: 'POST' }); }
 
+    async function clearLogs() {
+      await fetch('/api/logs/clear', { method: 'POST' });
+      refreshAll();
+    }
+
+    async function copyLogs() {
+      await navigator.clipboard.writeText(lastLogText || '');
+      const b = document.getElementById('copyLogBtn');
+      b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy Log', 1400);
+    }
+
     loadStatus();
     refreshAll();
-    setInterval(refreshAll, 2500);
+    setInterval(refreshAll, 1500);
   </script>
 </body>
 </html>
