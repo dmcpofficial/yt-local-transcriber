@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/yt_transcriber/logo.svg" alt="LankaScribe Logo" width="84" height="84" />
+  <img src="assets/banner.svg" alt="LankaScribe — Local Sinhala & Multilingual AI Transcriber" width="100%" />
 </p>
 
 <p align="center">

@@ -7,36 +7,65 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    body { background: #09090B; color: #FAFAFA; font-family: 'Inter', 'Noto Sans Sinhala', system-ui, sans-serif; }
+    body {
+      background:
+        radial-gradient(ellipse 80% 45% at 20% -10%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 0%, rgba(6, 182, 212, 0.12), transparent 55%),
+        #09090B;
+      color: #FAFAFA;
+      font-family: 'Inter', 'Noto Sans Sinhala', system-ui, sans-serif;
+    }
     .si { font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; line-height: 1.85; }
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; height:38px; padding:0 1rem; border-radius:.55rem; font-size:.85rem; font-weight:600; cursor:pointer; transition:all .1s; white-space:nowrap; }
-    .btn-sm { height:28px; padding:0 .65rem; font-size:.74rem; border-radius:.45rem; }
-    .btn-primary { background:#6366F1; color:#fff; border:1px solid #818CF8; }
-    .btn-primary:hover:not(:disabled) { background:#4F46E5; }
+    .glass {
+      background: rgba(17, 17, 21, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(63, 63, 70, 0.45);
+      box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.75);
+    }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+      height:40px; padding:0 1.15rem; border-radius:.65rem; font-size:.85rem;
+      font-weight:600; cursor:pointer; transition:all .15s ease; white-space:nowrap;
+    }
+    .btn-sm { height:30px; padding:0 .7rem; font-size:.74rem; border-radius:.5rem; }
+    .btn-primary {
+      background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 60%, #06B6D4 100%);
+      color:#fff; border:1px solid rgba(165, 180, 252, 0.45);
+      box-shadow: 0 6px 24px -6px rgba(99, 102, 241, 0.65);
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary:active:not(:disabled) { transform: translateY(0); }
     .btn-primary:disabled { opacity:.5; cursor:not-allowed; }
-    .btn-sec { background:#18181B; color:#E4E4E7; border:1px solid #27272A; }
-    .btn-sec:hover { background:#27272A; }
+    .btn-sec { background:rgba(24, 24, 27, 0.9); color:#E4E4E7; border:1px solid rgba(63, 63, 70, 0.6); }
+    .btn-sec:hover { background:#27272A; border-color:#52525B; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .progress-bar {
+      background: linear-gradient(90deg, #6366F1, #8B5CF6, #06B6D4, #6366F1);
+      background-size: 200% 100%;
+      animation: shimmer 2.2s linear infinite;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <header class="sticky top-0 z-30 border-b border-zinc-800 bg-[#09090B]/90 backdrop-blur">
-    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <div class="flex items-center gap-3">
-        <img src="/favicon.svg" alt="LankaScribe Logo" class="h-10 w-10 rounded-xl shadow-md shadow-indigo-500/20" />
+  <!-- Top Studio Bar -->
+  <header class="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#09090B]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+      <div class="flex items-center gap-3.5">
+        <img src="/favicon.svg" alt="LankaScribe Logo" class="h-10 w-10 rounded-xl shadow-lg shadow-indigo-500/25 ring-1 ring-white/10" />
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-base font-bold tracking-tight text-white">LankaScribe</h1>
-            <span class="si rounded-md border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 text-[11px] font-semibold text-amber-300">සිංහල AI</span>
+            <h1 class="bg-gradient-to-r from-white via-indigo-100 to-cyan-200 bg-clip-text text-lg font-extrabold tracking-tight text-transparent">LankaScribe</h1>
+            <span class="si rounded-full border border-amber-400/35 bg-amber-400/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">සිංහල AI</span>
           </div>
-          <p class="text-xs text-zinc-400">Local YouTube MP3 &amp; Offline Sinhala / Multilingual Transcriber</p>
+          <p class="text-xs text-zinc-400">100% Local YouTube MP3 &amp; Offline Sinhala / Multilingual Studio</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <span id="hwBadge" class="rounded-full border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-xs mono text-zinc-300">Checking hardware...</span>
+        <span id="hwBadge" class="rounded-full border border-zinc-700 bg-zinc-900/90 px-3 py-1 text-xs mono text-zinc-300">Checking hardware...</span>
         <button onclick="openFolder('downloads')" class="btn btn-sm btn-sec">MP3 Folder</button>
         <button onclick="openFolder('transcripts')" class="btn btn-sm btn-sec">Transcripts</button>
         <a href="/api/export/zip" class="btn btn-sm btn-sec">Export ZIP</a>
@@ -45,20 +74,36 @@
   </header>
 
   <main class="mx-auto max-w-5xl space-y-6 px-4 py-6">
+    <!-- Quick Stats Row -->
+    <section class="grid grid-cols-3 gap-3">
+      <div class="glass rounded-xl px-4 py-3">
+        <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">MP3s Saved</div>
+        <div id="statMp3" class="mt-0.5 text-xl font-bold text-white mono">0</div>
+      </div>
+      <div class="glass rounded-xl px-4 py-3">
+        <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">Transcripts Ready</div>
+        <div id="statTrans" class="mt-0.5 text-xl font-bold text-cyan-300 mono">0</div>
+      </div>
+      <div class="glass rounded-xl px-4 py-3">
+        <div class="text-[11px] font-medium uppercase tracking-wider text-zinc-400">AI Engine</div>
+        <div class="mt-0.5 text-sm font-semibold text-indigo-300">100% Local · Zero API</div>
+      </div>
+    </section>
+
     <!-- Auto Input Card -->
-    <section class="rounded-xl border border-zinc-800 bg-[#111113] p-5 space-y-4 shadow-lg">
+    <section class="glass rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm font-semibold text-white">Paste YouTube Link or Link Batch</h2>
+          <h2 class="text-sm font-bold text-white">Paste YouTube Link or Link Batch</h2>
           <p class="text-xs text-zinc-400">Single link, multiple links (one per line), or playlist URL — downloads MP3 &amp; transcribes automatically.</p>
         </div>
-        <span id="linkCount" class="mono rounded border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 text-xs text-indigo-300">0 links</span>
+        <span id="linkCount" class="mono rounded-full border border-indigo-500/35 bg-indigo-500/15 px-2.5 py-0.5 text-xs font-semibold text-indigo-300">0 links</span>
       </div>
 
-      <textarea id="linksInput" rows="4" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/...&#10;https://www.youtube.com/playlist?list=..." class="mono w-full rounded-lg border border-zinc-800 bg-[#09090B] p-3 text-sm text-zinc-100 placeholder-zinc-600 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+      <textarea id="linksInput" rows="4" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtu.be/...&#10;https://www.youtube.com/playlist?list=..." class="mono w-full rounded-xl border border-zinc-800 bg-[#09090B]/90 p-3.5 text-sm text-zinc-100 placeholder-zinc-600 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"></textarea>
 
       <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-        <select id="langSelect" class="rounded-lg border border-zinc-800 bg-[#18181B] px-3 py-2 text-sm text-zinc-100 sm:w-56">
+        <select id="langSelect" class="rounded-xl border border-zinc-800 bg-[#18181B] px-3.5 py-2.5 text-sm font-medium text-zinc-100 sm:w-60 focus:border-indigo-500 focus:outline-none">
           <option value="auto" selected>Auto Language (සිංහල / EN / Any)</option>
           <option value="si">Force Sinhala (සිංහල)</option>
           <option value="en">Force English</option>
@@ -67,14 +112,13 @@
         </select>
 
         <button id="runBtn" onclick="startBatch()" class="btn btn-primary flex-1">
-          Start Auto MP3 Download &amp; Transcribe
+          ⚡ Start Auto MP3 Download &amp; Transcribe
         </button>
       </div>
 
-      <!-- Optional Advanced Settings (Collapsed by default so everything is 1-click Auto) -->
-      <details class="rounded-lg border border-zinc-800/80 bg-[#09090B]/60 px-3.5 py-2.5">
+      <details class="rounded-xl border border-zinc-800/80 bg-[#09090B]/50 px-4 py-2.5">
         <summary class="cursor-pointer text-xs font-medium text-zinc-400 select-none hover:text-zinc-200">
-          Advanced Local AI Settings (Auto VGA/CPU · large-v3-turbo · TXT/PLAIN/SRT/JSON)
+          Advanced Local AI Settings (Auto VGA/CPU · large-v3-turbo · TXT / PLAIN / SRT / JSON)
         </summary>
         <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <div>
@@ -102,21 +146,24 @@
         </div>
       </details>
 
-      <div id="feedback" class="hidden rounded-lg border px-3 py-2 text-xs"></div>
+      <div id="feedback" class="hidden rounded-xl border px-3.5 py-2.5 text-xs font-medium"></div>
     </section>
 
     <!-- Active Batches -->
     <section id="jobsSection" class="hidden space-y-3">
-      <h2 class="text-sm font-semibold text-white">Auto Queue Progress</h2>
+      <h2 class="text-sm font-bold text-white">Auto Queue Progress</h2>
       <div id="jobsList" class="space-y-3"></div>
     </section>
 
     <!-- Live Activity Log Console -->
-    <section class="rounded-xl border border-zinc-800 bg-[#111113] p-4 space-y-2.5">
+    <section class="glass rounded-2xl p-4 space-y-2.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-          <h2 class="text-sm font-semibold text-white">Live Activity Log</h2>
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+          </span>
+          <h2 class="text-sm font-bold text-white">Live Activity Log</h2>
           <span id="logCount" class="mono text-xs text-zinc-500">0 lines</span>
         </div>
         <div class="flex gap-1.5">
@@ -124,7 +171,7 @@
           <button onclick="clearLogs()" class="btn btn-sm btn-sec">Clear</button>
         </div>
       </div>
-      <div id="logBox" class="mono max-h-56 overflow-y-auto rounded-lg border border-zinc-800 bg-[#09090B] p-3 text-xs leading-relaxed space-y-0.5 text-zinc-300">
+      <div id="logBox" class="mono max-h-56 overflow-y-auto rounded-xl border border-zinc-800/90 bg-[#070709] p-3.5 text-xs leading-relaxed space-y-0.5 text-zinc-300">
         <div class="text-zinc-500">Waiting for activity...</div>
       </div>
     </section>
@@ -132,27 +179,31 @@
     <!-- Saved Library -->
     <section class="space-y-3">
       <div class="flex items-center justify-between">
-        <h2 class="text-sm font-semibold text-white">Completed MP3s &amp; Transcripts</h2>
+        <h2 class="text-sm font-bold text-white">Completed MP3s &amp; Transcripts</h2>
         <button onclick="refreshAll()" class="btn btn-sm btn-sec">Refresh</button>
       </div>
       <div id="libraryList" class="space-y-3">
-        <div class="rounded-xl border border-zinc-800 bg-[#111113] p-6 text-center text-sm text-zinc-400">
+        <div class="glass rounded-2xl p-8 text-center text-sm text-zinc-400">
           No downloads or transcripts yet. Paste YouTube link(s) above and click Start!
         </div>
       </div>
     </section>
   </main>
 
+  <footer class="mx-auto max-w-5xl px-4 py-6 text-center text-xs text-zinc-500">
+    LankaScribe · Built by <span class="text-zinc-300 font-medium">Pasindu Dissanayaka (@dmcpofficial)</span> · 100% Local Offline AI
+  </footer>
+
   <!-- Transcript Modal -->
-  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="flex max-h-[86vh] w-full max-w-4xl flex-col rounded-xl border border-zinc-800 bg-[#111113] shadow-2xl">
-      <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-3">
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="glass flex max-h-[86vh] w-full max-w-4xl flex-col rounded-2xl shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 px-5 py-3.5">
         <div class="min-w-0 pr-3">
-          <h3 id="modalTitle" class="si truncate text-sm font-semibold text-white">Transcript</h3>
-          <div class="mt-1 flex gap-1.5">
-            <button onclick="setTab('txt')" id="tTxt" class="rounded px-2 py-0.5 text-xs font-semibold bg-indigo-500/20 text-indigo-300">Timestamped (.txt)</button>
-            <button onclick="setTab('plain')" id="tPlain" class="rounded px-2 py-0.5 text-xs font-semibold text-zinc-400">Plain</button>
-            <button onclick="setTab('srt')" id="tSrt" class="rounded px-2 py-0.5 text-xs font-semibold text-zinc-400">Subtitles (.srt)</button>
+          <h3 id="modalTitle" class="si truncate text-sm font-bold text-white">Transcript</h3>
+          <div class="mt-1.5 flex gap-1.5">
+            <button onclick="setTab('txt')" id="tTxt" class="rounded-md px-2.5 py-0.5 text-xs font-semibold bg-indigo-500/20 text-indigo-300">Timestamped (.txt)</button>
+            <button onclick="setTab('plain')" id="tPlain" class="rounded-md px-2.5 py-0.5 text-xs font-semibold text-zinc-400">Plain</button>
+            <button onclick="setTab('srt')" id="tSrt" class="rounded-md px-2.5 py-0.5 text-xs font-semibold text-zinc-400">Subtitles (.srt)</button>
           </div>
         </div>
         <div class="flex gap-2">
@@ -168,6 +219,7 @@
 
   <script>
     let modalData = { txt: '', plain: '', srt: '', tab: 'txt' };
+    let lastLogText = '';
     const linksEl = document.getElementById('linksInput');
     linksEl.addEventListener('input', () => {
       const m = (linksEl.value || '').match(/https?:\/\/[^\s,;'\"<>()]+/gi) || [];
@@ -179,7 +231,7 @@
 
     function showMsg(text, err=false) {
       const el = document.getElementById('feedback');
-      el.className = `rounded-lg border px-3 py-2 text-xs ${err ? 'border-red-500/40 bg-red-500/10 text-red-300' : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'}`;
+      el.className = `rounded-xl border px-3.5 py-2.5 text-xs font-medium ${err ? 'border-red-500/40 bg-red-500/10 text-red-300' : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'}`;
       el.textContent = text;
     }
 
@@ -189,10 +241,10 @@
       const b = document.getElementById('hwBadge');
       const jsLabel = d.js_runtime ? ` · ${d.js_runtime.toUpperCase()} OK` : ' · No JS Runtime';
       if (d.cuda) {
-        b.className = 'rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs mono text-emerald-300';
+        b.className = 'rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs mono text-emerald-300';
         b.textContent = 'VGA CUDA · FFmpeg ' + (d.ffmpeg ? 'OK' : 'MISSING') + jsLabel;
       } else {
-        b.className = 'rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-xs mono text-amber-300';
+        b.className = 'rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-xs mono text-amber-300';
         b.textContent = 'CPU Mode · FFmpeg ' + (d.ffmpeg ? 'OK' : 'MISSING') + jsLabel;
       }
     }
@@ -218,14 +270,12 @@
         });
         const d = await r.json();
         if (!r.ok) { showMsg(d.detail || 'Failed to queue batch.', true); return; }
-        showMsg(`Auto batch #${d.job.id} started (${d.job.urls.length} link(s)) — downloading MP3 & transcribing automatically!`);
+        showMsg(`Auto batch #${d.job.id} started (${d.job.urls.length} link(s)) — watch Live Activity Log below!`);
         linksEl.value = '';
         document.getElementById('linkCount').textContent = '0 links';
         refreshAll();
       } finally { btn.disabled = false; }
     }
-
-    let lastLogText = '';
 
     async function refreshAll() {
       const [jr, lr, logr] = await Promise.all([fetch('/api/jobs'), fetch('/api/library'), fetch('/api/logs')]);
@@ -254,38 +304,41 @@
         jSec.classList.remove('hidden');
         document.getElementById('jobsList').innerHTML = jobs.map(j => {
           const running = ['queued','downloading','transcribing'].includes(j.status);
-          const badge = j.status === 'done' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-            : j.status === 'failed' ? 'bg-red-500/15 text-red-300 border-red-500/30'
-            : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
+          const badge = j.status === 'done' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+            : j.status === 'failed' ? 'bg-red-500/15 text-red-300 border-red-500/35'
+            : 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35';
           return `
-            <div class="rounded-xl border border-zinc-800 bg-[#111113] p-4 space-y-2">
+            <div class="glass rounded-2xl p-4 space-y-2.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
-                  <span class="rounded border px-2 py-0.5 text-xs font-semibold uppercase ${badge}">${esc(j.status)}</span>
+                  <span class="rounded-md border px-2 py-0.5 text-xs font-bold uppercase ${badge}">${esc(j.status)}</span>
                   <span class="mono text-xs text-zinc-400">Batch #${j.id} · ${j.urls.length} link(s) · ${esc(j.language || 'auto')} · ${esc(j.use_sinhala_model ? 'Sinhala Fine-tuned' : j.model)}</span>
                 </div>
-                <span class="mono text-xs text-zinc-400">${Math.round(j.progress || 0)}%</span>
+                <span class="mono text-xs font-semibold text-indigo-300">${Math.round(j.progress || 0)}%</span>
               </div>
-              <p class="text-xs text-zinc-300">${esc(j.message)}</p>
-              ${running ? `<div class="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800"><div class="h-full bg-indigo-500 transition-all" style="width:${j.progress||0}%"></div></div>` : ''}
-              ${j.error ? `<div class="mono rounded border border-red-500/30 bg-red-500/10 p-2 text-xs text-red-300">${esc(j.error)}</div>` : ''}
+              <p class="text-xs text-zinc-200">${esc(j.message)}</p>
+              ${running ? `<div class="h-2 w-full overflow-hidden rounded-full bg-zinc-800/90"><div class="progress-bar h-full rounded-full transition-all duration-300" style="width:${j.progress||5}%"></div></div>` : ''}
+              ${j.error ? `<div class="mono rounded-lg border border-red-500/30 bg-red-500/10 p-2.5 text-xs text-red-300">${esc(j.error)}</div>` : ''}
             </div>`;
         }).join('');
       }
 
       const items = ld.items || [];
+      document.getElementById('statMp3').textContent = items.filter(i => i.mp3).length;
+      document.getElementById('statTrans').textContent = items.filter(i => (i.formats || []).length > 0).length;
+
       const lib = document.getElementById('libraryList');
       if (!items.length) {
-        lib.innerHTML = `<div class="rounded-xl border border-zinc-800 bg-[#111113] p-6 text-center text-sm text-zinc-400">No downloads or transcripts yet. Paste YouTube link(s) above and click Start!</div>`;
+        lib.innerHTML = `<div class="glass rounded-2xl p-8 text-center text-sm text-zinc-400">No downloads or transcripts yet. Paste YouTube link(s) above and click Start!</div>`;
         return;
       }
       lib.innerHTML = items.map(it => {
         const enc = encodeURIComponent(it.stem);
         return `
-          <div class="rounded-xl border border-zinc-800 bg-[#111113] p-4 space-y-3">
+          <div class="glass rounded-2xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
               <div class="min-w-0">
-                <div class="si truncate text-sm font-semibold text-white">${esc(it.stem)}</div>
+                <div class="si truncate text-sm font-bold text-white">${esc(it.stem)}</div>
                 <div class="mono text-xs text-zinc-400">${it.mp3 ? `MP3 (${it.mp3_size_mb} MB)` : 'Transcript only'} · Formats: ${it.formats.join(', ') || 'none'}</div>
               </div>
               <div class="flex flex-wrap gap-1.5 shrink-0">
@@ -295,7 +348,7 @@
               </div>
             </div>
             ${it.mp3 ? `<audio controls preload="none" src="/api/file/mp3/${enc}" class="h-8 w-full"></audio>` : ''}
-            ${it.preview ? `<div class="si rounded-lg border border-zinc-800 bg-[#09090B] p-3 text-xs text-zinc-200 whitespace-pre-wrap">${esc(it.preview)}</div>` : ''}
+            ${it.preview ? `<div class="si rounded-xl border border-zinc-800/80 bg-[#070709] p-3.5 text-xs text-zinc-200 whitespace-pre-wrap">${esc(it.preview)}</div>` : ''}
           </div>`;
       }).join('');
     }
@@ -315,8 +368,8 @@
       document.getElementById('modalBody').textContent = modalData[t] || '(Not generated)';
       for (const [k, id] of [['txt','tTxt'],['plain','tPlain'],['srt','tSrt']]) {
         document.getElementById(id).className = k === t
-          ? 'rounded px-2 py-0.5 text-xs font-semibold bg-indigo-500/20 text-indigo-300'
-          : 'rounded px-2 py-0.5 text-xs font-semibold text-zinc-400';
+          ? 'rounded-md px-2.5 py-0.5 text-xs font-semibold bg-indigo-500/20 text-indigo-300'
+          : 'rounded-md px-2.5 py-0.5 text-xs font-semibold text-zinc-400';
       }
     }
 
@@ -332,12 +385,7 @@
     }
 
     async function openFolder(f) { await fetch(`/api/open-folder/${f}`, { method: 'POST' }); }
-
-    async function clearLogs() {
-      await fetch('/api/logs/clear', { method: 'POST' });
-      refreshAll();
-    }
-
+    async function clearLogs() { await fetch('/api/logs/clear', { method: 'POST' }); refreshAll(); }
     async function copyLogs() {
       await navigator.clipboard.writeText(lastLogText || '');
       const b = document.getElementById('copyLogBtn');

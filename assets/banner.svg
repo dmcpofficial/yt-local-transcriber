@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="50%" stop-color="#111022"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="25%" cy="30%" r="55%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="80%" cy="70%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="iconGrad" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#E0E7FF"/>
+      <stop offset="100%" stop-color="#67E8F9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#glow1)"/>
+  <rect width="1200" height="320" rx="24" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="23" stroke="#27272A" stroke-width="2"/>
+
+  <!-- Decorative subtle waveform on right -->
+  <g opacity="0.22" fill="#818CF8">
+    <rect x="860" y="135" width="8" height="50" rx="4"/>
+    <rect x="884" y="110" width="8" height="100" rx="4"/>
+    <rect x="908" y="80" width="8" height="160" rx="4"/>
+    <rect x="932" y="105" width="8" height="110" rx="4"/>
+    <rect x="956" y="65" width="8" height="190" rx="4" fill="#06B6D4"/>
+    <rect x="980" y="95" width="8" height="130" rx="4"/>
+    <rect x="1004" y="120" width="8" height="80" rx="4"/>
+    <rect x="1028" y="90" width="8" height="140" rx="4" fill="#FBBF24"/>
+    <rect x="1052" y="115" width="8" height="90" rx="4"/>
+    <rect x="1076" y="135" width="8" height="50" rx="4"/>
+    <rect x="1100" y="145" width="8" height="30" rx="4"/>
+  </g>
+
+  <!-- Logo Icon -->
+  <g transform="translate(88, 108)">
+    <rect width="96" height="96" rx="24" fill="url(#iconGrad)"/>
+    <rect x="6" y="6" width="84" height="84" rx="18" fill="#09090B" fill-opacity="0.22"/>
+    <rect x="19" y="39" width="7" height="18" rx="3.5" fill="#FFFFFF" fill-opacity="0.88"/>
+    <rect x="33" y="27" width="7" height="42" rx="3.5" fill="#FFFFFF"/>
+    <rect x="47" y="18" width="7" height="60" rx="3.5" fill="#FFFFFF"/>
+    <rect x="61" y="30" width="7" height="36" rx="3.5" fill="#FFFFFF"/>
+    <rect x="74" y="40" width="6" height="16" rx="3" fill="#FFFFFF" fill-opacity="0.85"/>
+    <circle cx="76" cy="22" r="6" fill="#FBBF24"/>
+  </g>
+
+  <!-- Brand Text -->
+  <text x="216" y="148" fill="url(#titleGrad)" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="56" font-weight="800" letter-spacing="-1">LankaScribe</text>
+  <rect x="572" y="108" width="118" height="34" rx="10" fill="#F59E0B" fill-opacity="0.14" stroke="#F59E0B" stroke-opacity="0.45"/>
+  <text x="631" y="131" text-anchor="middle" fill="#FCD34D" font-family="Noto Sans Sinhala, Segoe UI, sans-serif" font-size="16" font-weight="700">සිංහල AI</text>
+
+  <text x="218" y="186" fill="#A1A1AA" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="21" font-weight="500">100% Local YouTube MP3 Downloader &amp; Sinhala / Multilingual AI Transcriber</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(218, 210)" font-family="JetBrains Mono, Consolas, monospace" font-size="13" font-weight="600">
+    <rect x="0" y="0" width="152" height="30" rx="8" fill="#18181B" stroke="#27272A"/>
+    <text x="76" y="20" text-anchor="middle" fill="#34D399">● VGA CUDA / CPU</text>
+
+    <rect x="164" y="0" width="154" height="30" rx="8" fill="#18181B" stroke="#27272A"/>
+    <text x="241" y="20" text-anchor="middle" fill="#818CF8">NO CLOUD API</text>
+
+    <rect x="330" y="0" width="186" height="30" rx="8" fill="#18181B" stroke="#27272A"/>
+    <text x="423" y="20" text-anchor="middle" fill="#67E8F9">TXT · PLAIN · SRT · JSON</text>
+  </g>
+</svg>
